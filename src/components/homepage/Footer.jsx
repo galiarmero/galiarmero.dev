@@ -1,5 +1,5 @@
 import React from "react"
-import IntersectionObserver from "@researchgate/react-intersection-observer"
+import IntersectionObserver from "../../utils/intersection-observer"
 
 const Footer = ({
   onVisibilityChange,
