@@ -11,7 +11,7 @@ workflows:
 
 defaults: &defaults
   docker:
-    - image: cimg/node:18.20.8
+    - image: cimg/node:24.22
 
 jobs:
   install-deps:
