@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import IntersectionObserver from "@researchgate/react-intersection-observer"
+import IntersectionObserver from "../../utils/intersection-observer"
 import { TransitionGroup, CSSTransition } from "react-transition-group"
 import IconLink from "./IconLink"
 

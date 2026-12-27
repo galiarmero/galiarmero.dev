@@ -15,8 +15,5 @@ export default defineConfig({
   },
   vite: {
     plugins: [yaml()],
-    ssr: {
-      noExternal: ["react-share", "@researchgate/react-intersection-observer"],
-    },
   },
 })

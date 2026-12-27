@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import IntersectionObserver from "@researchgate/react-intersection-observer"
+import IntersectionObserver from "../../utils/intersection-observer"
 import SectionHeading from "./SectionHeading"
 import PostPreview from "./PostPreview"
 import { appearanceObserverOpts } from "../../utils"
