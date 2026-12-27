@@ -66,7 +66,7 @@ socialMediaLinks:
   - id: instagram
     link: https://www.instagram.com/galiarmero/
     isHidden: true
-siteBaseUrl: https://galiarmero.dev
-nakedDomain: galiarmero.dev
+siteBaseUrl: https://v1.galiarmero.dev
+nakedDomain: v1.galiarmero.dev
 projectSourceUrl: https://github.com/galiarmero/galiarmero.dev
 copyrightYear: 2026
