@@ -117,9 +117,9 @@
 .home-name {
   color: var(--headingColor);
   font-family: "Gilroy-ExtraBold", sans-serif;
-  font-size: 2.5rem;
-  letter-spacing: 0.8px;
-  line-height: 1.1;
+  font-size: 3rem;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
 
 .home-tagline {
