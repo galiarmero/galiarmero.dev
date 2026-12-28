@@ -239,10 +239,10 @@
 }
 
 .home-external-divider {
-  width: 96px;
+  width: 168px;
   height: 1px;
   background-color: var(--subtleLineColor);
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 
 .home-site-links {
