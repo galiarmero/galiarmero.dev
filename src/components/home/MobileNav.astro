@@ -1,6 +1,7 @@
 ---
 import siteData from "../../config/site-data.yml"
 import SocialIcons from "./SocialIcons.astro"
+import Logo from "./Logo.astro"
 
 const { homeNav, socialMediaLinks } = siteData
 const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
@@ -10,23 +11,7 @@ const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 
 <div class="home-mobile-bar">
   <a class="home-logo-link" href="/" aria-label="Back to top">
-    <svg
-      class="site-logo"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 79.614475 147.2322"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <g transform="translate(-76.598554,-26.925642)">
-        <path
-          d="m 116.28627,55.292215 a 39.6875,39.6875 0 0 0 -0.48679,0.0031 39.6875,39.6875 0 0 0 -39.200706,39.684398 39.6875,39.6875 0 0 0 39.687496,39.687497 39.6875,39.6875 0 0 0 39.6875,-39.687497 39.6875,39.6875 0 0 0 -9.53637,-25.807209 34.263541,19.840764 0 0 0 9.77563,-13.877189 h -39.441 a 39.6875,39.6875 0 0 0 -0.48576,-0.0031 z m 0,19.843749 a 19.843751,19.843751 0 0 1 19.84375,19.84375 19.843751,19.843751 0 0 1 -19.84375,19.843746 19.843751,19.843751 0 0 1 -19.843747,-19.843746 19.843751,19.843751 0 0 1 19.843747,-19.84375 z"
-        ></path>
-        <circle cx="146.0448" cy="36.879642" r="9.9490004"></circle>
-        <path
-          d="m 155.97355,137.13942 -79.374996,16.68581 v 20.33261 l 79.374996,-16.68581 z"
-        ></path>
-      </g>
-    </svg>
+    <Logo />
   </a>
   <button
     class="home-burger"
