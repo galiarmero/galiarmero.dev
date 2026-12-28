@@ -392,6 +392,25 @@ body.no-scroll {
   }
 }
 
+/* About is the first section: clicking it scrolls back to the top of the
+   page, preserving the same top spacing as on load (not flush against the
+   viewport). scroll-margin-top matches the section's document offset. */
+#about {
+  scroll-margin-top: calc(var(--home-top-bar-h) + 48px);
+}
+
+@media (min-width: 768px) {
+  #about {
+    scroll-margin-top: calc(var(--home-top-bar-h) + 64px);
+  }
+}
+
+@media (min-width: 1024px) {
+  #about {
+    scroll-margin-top: var(--home-content-top);
+  }
+}
+
 .hp-section-heading {
   font-size: 2rem;
   margin-bottom: 32px;
