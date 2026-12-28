@@ -221,6 +221,16 @@
   background-color: var(--headingColor);
 }
 
+/* Dot only appears next to the currently selected section (hidden rather
+   than removed so the label width does not jump when selection changes). */
+.home-nav-link .accent-dot {
+  visibility: hidden;
+}
+
+.home-nav-link.is-active .accent-dot {
+  visibility: visible;
+}
+
 /* Site links (sidebar + overlay) */
 
 .home-site-links {
@@ -401,6 +411,14 @@ body.no-scroll {
 .home-overlay-link.is-active,
 .home-overlay-link:hover {
   color: var(--accentColor);
+}
+
+.home-overlay-link .accent-dot {
+  visibility: hidden;
+}
+
+.home-overlay-link.is-active .accent-dot {
+  visibility: visible;
 }
 
 .home-overlay-divider {
