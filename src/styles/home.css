@@ -12,10 +12,10 @@
   --home-logo-h: 44px;
   --home-content-top: calc(var(--home-logo-h) + 2 * var(--home-top-gap));
   --home-content-bottom: 96px;
-  /* Column split (brittanychiang.com uses 48% / 52%; nudged to bring the
-     main column a little closer to the sidebar content). */
-  --home-sidebar-w: 45%;
-  --home-content-w: 55%;
+  /* Column split (brittanychiang.com uses 48% / 52%; widened the main
+     column further so it sits closer to the sidebar content). */
+  --home-sidebar-w: 40%;
+  --home-content-w: 60%;
 }
 
 /* ------------------------------------------------------------------ Layout */
