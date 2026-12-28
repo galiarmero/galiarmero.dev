@@ -12,6 +12,10 @@
   --home-logo-h: 44px;
   --home-content-top: calc(var(--home-logo-h) + 2 * var(--home-top-gap));
   --home-content-bottom: 96px;
+  /* Column split (brittanychiang.com uses 48% / 52%; nudged to bring the
+     main column a little closer to the sidebar content). */
+  --home-sidebar-w: 45%;
+  --home-content-w: 55%;
 }
 
 /* ------------------------------------------------------------------ Layout */
@@ -55,7 +59,7 @@
 
 @media (min-width: 1024px) {
   .home-content {
-    width: 52%;
+    width: var(--home-content-w);
     padding: var(--home-content-top) 0 var(--home-content-bottom);
   }
 }
@@ -72,7 +76,7 @@
     top: 0;
     align-self: flex-start;
     min-height: 100vh;
-    width: 48%;
+    width: var(--home-sidebar-w);
     padding: var(--home-content-top) 0 var(--home-content-bottom);
     display: flex;
     flex-direction: column;
