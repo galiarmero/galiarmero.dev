@@ -117,6 +117,9 @@
 }
 
 .home-nav-link {
+  display: inline-block;
+  padding: 3px 0;
+  align-self: flex-start;
   color: var(--headingColor);
   font-family: "JetBrainsMono-Regular", monospace;
   font-size: 0.85rem;
@@ -142,16 +145,27 @@
 }
 
 .home-site-links a {
+  display: inline-block;
+  padding: 4px 0;
   color: var(--textColor);
   font-family: "JetBrainsMono-Regular", monospace;
   font-size: 0.85rem;
 }
 
+.home-sidebar-socials {
+  margin-top: 1.5rem;
+}
+
 /* Socials */
 
 .home-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
   font-size: 1.2rem;
-  margin-right: 0.9rem;
+  margin-right: 0.5rem;
   color: var(--headingColor);
   transition: all 0.25s var(--transitionTiming) 0s;
 }
