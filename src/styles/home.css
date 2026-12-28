@@ -239,6 +239,7 @@
 }
 
 .home-external-divider {
+  width: 96px;
   height: 1px;
   background-color: var(--subtleLineColor);
   margin-bottom: 14px;
