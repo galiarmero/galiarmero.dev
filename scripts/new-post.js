@@ -1,26 +1,24 @@
-const slugify = require('slugify')
-const fs = require('fs')
-const dateFns = require('date-fns')
+const slugify = require("slugify")
+const fs = require("fs")
+const dateFns = require("date-fns")
 
 const title = process.argv[2]
 
-if (!title)
-  throw "Missing title!"
+if (!title) throw "Missing title!"
 
 // Possibly configurable variables
-let parentDir = 'src/content/blog/'
-let postExtension = 'md'
+let parentDir = "src/content/blog/"
+let postExtension = "md"
 
 const slug = slugify(title, {
-  replacement: '-',
+  replacement: "-",
   lower: true,
 })
 const postPath = `${parentDir}${slug}`
 if (fs.existsSync(postPath)) throw "Post with the same name already exists"
 
-const datePublished = dateFns.format(new Date(), 'YYYY-MM-DD HH:mm:ss ZZ')
+const datePublished = dateFns.format(new Date(), "YYYY-MM-DD HH:mm:ss ZZ")
 
-  
 fs.mkdirSync(postPath)
 fs.writeFile(
   `${postPath}/index.${postExtension}`,
@@ -34,7 +32,9 @@ sharingCard: ./sharing-card-${slug}.png
 `,
   (err) => {
     if (err) throw `Error creating ${postPath}/index.${postExtension}`
-    
-    console.log(`Successfully created '${title}'\nSee ${postPath}/index.${postExtension}`)
+
+    console.log(
+      `Successfully created '${title}'\nSee ${postPath}/index.${postExtension}`
+    )
   }
 )

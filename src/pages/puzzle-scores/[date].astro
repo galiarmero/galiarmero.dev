@@ -62,7 +62,8 @@ export async function getStaticPaths() {
   )
 
   return sortedDates.map((date, index) => {
-    const prevDate = index < sortedDates.length - 1 ? sortedDates[index + 1] : null
+    const prevDate =
+      index < sortedDates.length - 1 ? sortedDates[index + 1] : null
     const nextDate = index > 0 ? sortedDates[index - 1] : null
 
     return {
@@ -86,7 +87,10 @@ const displayDate = formatDateWithDayName(date)
 const allPuzzles = await getAllPuzzles()
 const puzzleOrder = allPuzzles.map((p) => p.name)
 const puzzleConfig = Object.fromEntries(
-  allPuzzles.map((p) => [p.name, { label: p.displayName, isScoreDarkMode: !!p.isScoreDarkMode }])
+  allPuzzles.map((p) => [
+    p.name,
+    { label: p.displayName, isScoreDarkMode: !!p.isScoreDarkMode },
+  ])
 )
 
 const sortedPuzzles = [...puzzles].sort(
@@ -131,39 +135,44 @@ function overridePuzzleResult(puzzle, text) {
     </div>
 
     <div class="puzzle-masonry" style="margin-top: 50px;">
-      {sortedPuzzles.map((node) => (
-        <article
-          class="puzzle-box"
-          style={`grid-row: span ${calculateSpan(node.puzzle, node.resultText)};`}
-        >
-          <PairLabel
-            left={puzzleConfig[node.puzzle]?.label}
-            right={node.dayNumber ?? formatDateEuNoYear(date)}
-          />
-          {node.linkPreview ? (
-            <Fragment>
-              {!node.linkPreview.hideResultText && (
-                <PuzzleResult
-                  resultText={overridePuzzleResult(node.puzzle, node.resultText)}
-                />
-              )}
-              <div class="puzzle-score">
-                <LinkPreviewCard
-                  image={node.linkPreview.image}
-                  title={node.linkPreview.title}
-                  description={node.linkPreview.description}
-                  url={node.linkPreview.url}
-                  domain={node.linkPreview.domain}
-                />
-              </div>
-            </Fragment>
-          ) : (
-            <PuzzleResult
-              resultText={overridePuzzleResult(node.puzzle, node.resultText)}
+      {
+        sortedPuzzles.map((node) => (
+          <article
+            class="puzzle-box"
+            style={`grid-row: span ${calculateSpan(node.puzzle, node.resultText)};`}
+          >
+            <PairLabel
+              left={puzzleConfig[node.puzzle]?.label}
+              right={node.dayNumber ?? formatDateEuNoYear(date)}
             />
-          )}
-        </article>
-      ))}
+            {node.linkPreview ? (
+              <Fragment>
+                {!node.linkPreview.hideResultText && (
+                  <PuzzleResult
+                    resultText={overridePuzzleResult(
+                      node.puzzle,
+                      node.resultText
+                    )}
+                  />
+                )}
+                <div class="puzzle-score">
+                  <LinkPreviewCard
+                    image={node.linkPreview.image}
+                    title={node.linkPreview.title}
+                    description={node.linkPreview.description}
+                    url={node.linkPreview.url}
+                    domain={node.linkPreview.domain}
+                  />
+                </div>
+              </Fragment>
+            ) : (
+              <PuzzleResult
+                resultText={overridePuzzleResult(node.puzzle, node.resultText)}
+              />
+            )}
+          </article>
+        ))
+      }
     </div>
   </main>
   <Footer />

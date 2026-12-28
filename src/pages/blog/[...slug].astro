@@ -51,7 +51,9 @@ const hasTwitterEmbed = (post.body || "").includes("twitter-tweet")
   title={postTitle}
   description={post.data.teaser}
   pageUrl={`${siteBaseUrl}${slug}`}
-  sharingCard={post.data.sharingCard ? `${siteBaseUrl}${post.data.sharingCard.src}` : undefined}
+  sharingCard={post.data.sharingCard
+    ? `${siteBaseUrl}${post.data.sharingCard.src}`
+    : undefined}
   sharingAltText={`${postTitle}. ${timeToRead} minute read. ${post.data.teaser}`}
 >
   <BlogPageHeader client:load />
@@ -100,7 +102,11 @@ const hasTwitterEmbed = (post.body || "").includes("twitter-tweet")
     }
   </main>
   <Footer marginTop="50px" />
-  {hasTwitterEmbed && <script is:inline async src="https://platform.twitter.com/widgets.js"></script>}
+  {
+    hasTwitterEmbed && (
+      <script is:inline async src="https://platform.twitter.com/widgets.js" />
+    )
+  }
 </BaseLayout>
 
 <style>

@@ -1,25 +1,30 @@
-const path = require('path')
-const fs = require('fs')
-const glob = require('glob')
-const puppeteer = require('puppeteer')
+const path = require("path")
+const fs = require("fs")
+const glob = require("glob")
+const puppeteer = require("puppeteer")
 
 const CARD_PREFIX = `sharing-card`
 const CARD_URL = `http://localhost:4321/cards`
 
 const getBlogPosts = () => {
-  return glob.sync(path.join(process.cwd(), 'src', 'content', 'blog', '*'))
+  return glob.sync(path.join(process.cwd(), "src", "content", "blog", "*"))
 }
 
-const getSharingCardPath = (dir, slug) => path.join(dir, `${CARD_PREFIX}-${slug}.png`)
+const getSharingCardPath = (dir, slug) =>
+  path.join(dir, `${CARD_PREFIX}-${slug}.png`)
 
 const takeScreenshot = async (url, width, height, destination) => {
   const browser = await puppeteer.launch({
-    args: ['--no-sandbox', '--enable-font-antialiasing', '--disable-setuid-sandbox'],
+    args: [
+      "--no-sandbox",
+      "--enable-font-antialiasing",
+      "--disable-setuid-sandbox",
+    ],
   })
   const page = await browser.newPage()
-  await page.setViewport({ width: width + 20, height: height + 20 });
+  await page.setViewport({ width: width + 20, height: height + 20 })
   await page.goto(url, {
-    waitUntil: 'networkidle2',
+    waitUntil: "networkidle2",
   })
   await page.screenshot({
     path: destination,
@@ -34,7 +39,7 @@ const takeScreenshot = async (url, width, height, destination) => {
   await browser.close()
 }
 
-const overwrite = process.argv.includes('--overwrite')
+const overwrite = process.argv.includes("--overwrite")
 
 const main = async () => {
   const blogPosts = getBlogPosts()
@@ -48,12 +53,7 @@ const main = async () => {
       continue
     }
 
-    await takeScreenshot(
-      `${CARD_URL}/${slug}`,
-      1200,
-      628,
-      cardPath
-    )
+    await takeScreenshot(`${CARD_URL}/${slug}`, 1200, 628, cardPath)
     console.log(`Created ${cardPath}`)
   }
 }

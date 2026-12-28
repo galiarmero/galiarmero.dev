@@ -8,8 +8,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "format": "prettier --write {*,src/**/*}.{js,jsx,astro,css,mjs}",
-    "check-format": "prettier --check {*,src/**/*}.{js,jsx,astro,css,mjs}",
+    "format": "prettier --write \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.js\" \"astro.config.mjs\"",
+    "check-format": "prettier --check \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.js\" \"astro.config.mjs\"",
     "new-post": "node ./scripts/new-post.js",
     "generate-sharing-cards": "node ./scripts/generate-sharing-cards.js"
   },
