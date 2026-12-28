@@ -101,11 +101,11 @@
   transition: 100ms ease-out;
 }
 
-.home-greeting {
-  margin-top: 1.75rem;
-  color: var(--accentColor);
-  font-family: "JetBrainsMono-Regular", monospace;
-  font-size: 0.9rem;
+/* Sit in the top margin above the content line, aligned to the sidebar edge */
+.home-sidebar .home-logo-link {
+  position: absolute;
+  top: 32px;
+  left: 0;
 }
 
 .home-name {
