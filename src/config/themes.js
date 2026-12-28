@@ -6,7 +6,7 @@ export const themes = {
     darkerBgColor: "#010F1A",
     selectBgColor: "#1428C4",
     softTextColor: "#FFF",
-    textColor: "#FFFFFFBF",
+    textColor: "#75889B",
     headingColor: "#FFF",
     accentColor: "#00DFFC",
     boxShadowColor: "rgba(1, 12, 20, 0.7)",
