@@ -126,6 +126,23 @@
   line-height: 1;
 }
 
+.home-name-link {
+  display: inline-block;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 100ms ease-out;
+}
+
+.home-name-link::after {
+  content: none;
+}
+
+.home-name-link:hover,
+.home-name-link:focus-visible {
+  color: inherit;
+  opacity: 0.8;
+}
+
 .home-tagline {
   margin-top: 0.4rem;
   color: var(--textColor);

@@ -31,7 +31,9 @@ const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 
   <div class="home-sidebar-top">
     <p class="home-name">
-      {profile.name}<span class="accent-dot">.</span>
+      <a class="home-name-link" href="/"
+        >{profile.name}<span class="accent-dot">.</span></a
+      >
     </p>
     <p class="home-tagline">{profile.tagline}</p>
   </div>
