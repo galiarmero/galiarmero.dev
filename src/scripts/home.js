@@ -1,7 +1,7 @@
 // Homepage v2 interactions: hero entrance, reveal-on-scroll, sidebar
 // scrollspy, and the mobile menu. Plain DOM APIs — no framework.
 
-const MOBILE_BREAKPOINT = 992
+const MOBILE_BREAKPOINT = 1024
 const SECTION_IDS = ["hero", "about", "latestBlogPosts", "contact"]
 const SPY_THRESHOLDS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
 const HERO_DELAYS = [200, 350, 500]

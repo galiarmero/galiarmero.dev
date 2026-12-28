@@ -1,35 +1,56 @@
 /* Home v2 — sidebar layout, scrollspy nav, reveal animations.
    Colors, fonts, buttons, cards and headings are ported from the v1
-   homepage; the structure (fixed sidebar + content column) is new. */
+   homepage; the layout follows brittanychiang.com's measurements:
+   centered max-w 1280px wrapper, 48px side padding, 48% sticky sidebar
+   and 52% content column with a 16px gap at >=1024px. */
 
 :root {
-  --home-sidebar-w: clamp(240px, 25vw, 320px);
   --home-top-bar-h: 75px;
 }
 
 /* ------------------------------------------------------------------ Layout */
 
+/* Equivalent of bchiang's wrapper:
+   mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:py-0.
+   The fixed mobile bar height is folded into the top padding below 1024px. */
+.home-shell {
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: calc(var(--home-top-bar-h) + 48px) 24px 48px;
+}
+
+@media (min-width: 768px) {
+  .home-shell {
+    padding: calc(var(--home-top-bar-h) + 64px) 48px 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-shell {
+    padding: 0 48px;
+  }
+
+  .home-layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
 .home-content {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding: 0 25px;
 }
 
 .home-content > main {
   flex: 1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .home-content {
-    padding: 0 48px;
-  }
-}
-
-@media (min-width: 992px) {
-  .home-content {
-    margin-left: var(--home-sidebar-w);
-    max-width: 1100px;
+    width: 52%;
+    padding: 96px 0;
   }
 }
 
@@ -39,14 +60,14 @@
   display: none;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .home-sidebar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    bottom: 0;
-    width: var(--home-sidebar-w);
-    padding: 2.75rem 2rem 1.5rem;
+    align-self: flex-start;
+    min-height: 100vh;
+    width: 48%;
+    padding: 96px 0;
     display: flex;
     flex-direction: column;
     z-index: 100;
@@ -201,7 +222,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 25px;
+  padding: 0 24px;
   background-color: var(--bgColor);
   z-index: 300;
 }
@@ -213,11 +234,11 @@
 
 @media (min-width: 768px) {
   .home-mobile-bar {
-    padding: 0 40px;
+    padding: 0 48px;
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .home-mobile-bar {
     display: none;
   }
@@ -280,8 +301,14 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
-  padding: 2rem 25px;
+  padding: 2rem 24px;
   overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .home-menu-overlay {
+    padding: 2rem 48px;
+  }
 }
 
 .home-menu-overlay.menu-open {
@@ -290,7 +317,7 @@
   transform: none;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .home-menu-overlay {
     display: none;
   }
@@ -342,14 +369,20 @@ body.no-scroll {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: calc(var(--home-top-bar-h) + 30px) 0 60px;
+  min-height: calc(100svh - var(--home-top-bar-h) - 48px);
+  padding: 30px 0 60px;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 768px) {
   .home-hero {
-    padding-top: 0;
+    min-height: calc(100svh - var(--home-top-bar-h) - 64px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: calc(100vh - 192px);
+    padding: 0;
   }
 }
 
@@ -382,7 +415,7 @@ body.no-scroll {
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .hero-large-heading {
     font-size: 3.8rem;
   }
@@ -406,7 +439,7 @@ body.no-scroll {
   scroll-margin-top: calc(var(--home-top-bar-h) + 15px);
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .home-section {
     scroll-margin-top: 0;
   }
@@ -556,7 +589,7 @@ body.no-scroll {
   color: var(--accentColor);
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .hp-card-heading {
     font-size: 1.5rem;
   }
@@ -567,7 +600,7 @@ body.no-scroll {
   font-size: 1rem;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .hp-card-teaser {
     font-size: 1.05rem;
   }

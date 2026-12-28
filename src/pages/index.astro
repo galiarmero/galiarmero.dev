@@ -38,25 +38,29 @@ const posts = allPosts
   sharingAltText={`${profile.greeting} ${profile.name}. ${profile.tagline}`}
   scrollBehavior="smooth"
 >
-  <Sidebar />
   <MobileNav />
-  <div class="home-content">
-    <main>
-      <Hero
-        greeting={profile.greeting}
-        name={profile.name}
-        tagline={profile.tagline}
-      />
-      <AboutSection
-        intro={profile.aboutIntro}
-        body={profile.aboutBody}
-        techSkills={profile.techSkills}
-        closing={profile.aboutClosing}
-      />
-      <LatestPosts posts={posts} />
-      <ContactSection />
-    </main>
-    <HomeFooter />
+  <div class="home-shell">
+    <div class="home-layout">
+      <Sidebar />
+      <div class="home-content">
+        <main>
+          <Hero
+            greeting={profile.greeting}
+            name={profile.name}
+            tagline={profile.tagline}
+          />
+          <AboutSection
+            intro={profile.aboutIntro}
+            body={profile.aboutBody}
+            techSkills={profile.techSkills}
+            closing={profile.aboutClosing}
+          />
+          <LatestPosts posts={posts} />
+          <ContactSection />
+        </main>
+        <HomeFooter />
+      </div>
+    </div>
   </div>
 </BaseLayout>
 
