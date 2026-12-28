@@ -1,10 +1,9 @@
-// Homepage v2 interactions: hero entrance, reveal-on-scroll, sidebar
-// scrollspy, and the mobile menu. Plain DOM APIs — no framework.
+// Homepage v2 interactions: reveal-on-scroll, sidebar scrollspy, and the
+// mobile menu. Plain DOM APIs — no framework.
 
 const MOBILE_BREAKPOINT = 1024
-const SECTION_IDS = ["hero", "about", "latestBlogPosts", "contact"]
+const SECTION_IDS = ["about", "latestBlogPosts", "contact"]
 const SPY_THRESHOLDS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
-const HERO_DELAYS = [200, 350, 500]
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -20,21 +19,9 @@ if (prefersReducedMotion) {
 // fully visible without JavaScript.
 document.documentElement.classList.add("js")
 
-/* ---------------------------------- Hero ---------------------------------- */
-
-const heroItems = Array.from(document.querySelectorAll('[data-reveal="load"]'))
-heroItems.forEach((item, index) => {
-  window.setTimeout(
-    () => item.classList.add("has-appeared"),
-    prefersReducedMotion ? 0 : HERO_DELAYS[index % HERO_DELAYS.length]
-  )
-})
-
 /* ---------------------------- Reveal on scroll ---------------------------- */
 
-const revealTargets = document.querySelectorAll(
-  "[data-reveal]:not([data-reveal='load'])"
-)
+const revealTargets = document.querySelectorAll("[data-reveal]")
 
 if (prefersReducedMotion) {
   revealTargets.forEach((element) => element.classList.add("has-appeared"))
@@ -65,7 +52,7 @@ const sectionRatios = SECTION_IDS.reduce(
   (ratios, id) => ({ ...ratios, [id]: 0 }),
   {}
 )
-let currentSection = "hero"
+let currentSection = ""
 
 const updateActiveSection = () => {
   const visible = SECTION_IDS.filter((id) => sectionRatios[id] > 0)
@@ -73,8 +60,6 @@ const updateActiveSection = () => {
   let next = currentSection
   if (visible.length === 1) {
     next = visible[0]
-  } else if (visible.includes("hero") && visible.includes("about")) {
-    next = sectionRatios.about >= 0.2 ? "about" : "hero"
   } else if (visible.includes("about") && visible.includes("latestBlogPosts")) {
     next = sectionRatios.latestBlogPosts >= 0.1 ? "latestBlogPosts" : "about"
   } else if (

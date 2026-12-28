@@ -3,7 +3,6 @@ import { getCollection } from "astro:content"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Sidebar from "../components/home/Sidebar.astro"
 import MobileNav from "../components/home/MobileNav.astro"
-import Hero from "../components/home/Hero.astro"
 import AboutSection from "../components/home/AboutSection.astro"
 import LatestPosts from "../components/home/LatestPosts.astro"
 import ContactSection from "../components/home/ContactSection.astro"
@@ -44,11 +43,6 @@ const posts = allPosts
       <Sidebar />
       <div class="home-content">
         <main>
-          <Hero
-            greeting={profile.greeting}
-            name={profile.name}
-            tagline={profile.tagline}
-          />
           <AboutSection
             intro={profile.aboutIntro}
             body={profile.aboutBody}
