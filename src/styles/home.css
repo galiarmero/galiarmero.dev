@@ -231,21 +231,43 @@
   visibility: visible;
 }
 
-/* Site links (sidebar + overlay) */
+/* External page links (sidebar + mobile overlay): stacked rows under a
+   hairline divider with a trailing external-link arrow. */
+
+.home-external-links {
+  margin-top: 28px;
+}
+
+.home-external-divider {
+  height: 1px;
+  background-color: var(--subtleLineColor);
+  margin-bottom: 14px;
+}
 
 .home-site-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .home-site-links a {
-  display: inline-block;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
   color: var(--textColor);
   font-family: "JetBrainsMono-Regular", monospace;
   font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.home-external-icon {
+  display: block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-left: 4px;
+  color: var(--accentColor);
 }
 
 .home-sidebar-socials {

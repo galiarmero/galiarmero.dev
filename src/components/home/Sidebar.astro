@@ -1,6 +1,7 @@
 ---
 import siteData from "../../config/site-data.yml"
 import SocialIcons from "./SocialIcons.astro"
+import ExternalLinks from "./ExternalLinks.astro"
 
 const { profile, homeNav, socialMediaLinks } = siteData
 const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
@@ -54,13 +55,7 @@ const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
     }
   </nav>
 
-  <div class="home-site-links">
-    {
-      homeNav.siteLinks.map((siteLink) => (
-        <a href={siteLink.link}>{siteLink.title}</a>
-      ))
-    }
-  </div>
+  <ExternalLinks showDivider />
 
   <SocialIcons links={visibleSocials} className="home-sidebar-socials" />
 </aside>
