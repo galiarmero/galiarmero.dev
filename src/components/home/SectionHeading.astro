@@ -1,0 +1,12 @@
+---
+interface Props {
+  isCentered?: boolean
+}
+
+const { isCentered = false } = Astro.props
+---
+
+<h2 class:list={["hp-section-heading", { "is-centered": isCentered }]}>
+  <slot />
+  <span class="accent-dot">.</span>
+</h2>

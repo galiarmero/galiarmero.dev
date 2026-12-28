@@ -1,13 +1,18 @@
 ---
 import { getCollection } from "astro:content"
 import BaseLayout from "../layouts/BaseLayout.astro"
-import Homepage from "../components/homepage/Homepage.jsx"
+import Sidebar from "../components/home/Sidebar.astro"
+import MobileNav from "../components/home/MobileNav.astro"
+import Hero from "../components/home/Hero.astro"
+import AboutSection from "../components/home/AboutSection.astro"
+import LatestPosts from "../components/home/LatestPosts.astro"
+import ContactSection from "../components/home/ContactSection.astro"
+import HomeFooter from "../components/home/HomeFooter.astro"
 import { calculateTimeToRead } from "../utils"
 import siteData from "../config/site-data.yml"
-import "../styles/header.css"
-import "../styles/homepage.css"
+import "../styles/home.css"
 
-const { profile, siteBaseUrl, menuOptions, socialMediaLinks, projectSourceUrl, copyrightYear } = siteData
+const { profile, siteBaseUrl } = siteData
 
 const allPosts = await getCollection("blog")
 const posts = allPosts
@@ -22,8 +27,6 @@ const posts = allPosts
     timeToRead: calculateTimeToRead(post.body || ""),
     teaser: post.data.teaser,
   }))
-
-const lighterBgColor = "var(--lighterBgColor)"
 ---
 
 <BaseLayout
@@ -35,14 +38,26 @@ const lighterBgColor = "var(--lighterBgColor)"
   sharingAltText={`${profile.greeting} ${profile.name}. ${profile.tagline}`}
   scrollBehavior="smooth"
 >
-  <Homepage
-    client:load
-    profile={profile}
-    menuOptions={menuOptions}
-    socialMediaLinks={socialMediaLinks}
-    projectSourceUrl={projectSourceUrl}
-    copyrightYear={copyrightYear}
-    posts={posts}
-    lighterBgColor={lighterBgColor}
-  />
+  <Sidebar />
+  <MobileNav />
+  <div class="home-content">
+    <main>
+      <Hero
+        greeting={profile.greeting}
+        name={profile.name}
+        tagline={profile.tagline}
+      />
+      <AboutSection
+        intro={profile.aboutIntro}
+        body={profile.aboutBody}
+        techSkills={profile.techSkills}
+        closing={profile.aboutClosing}
+      />
+      <LatestPosts posts={posts} />
+      <ContactSection />
+    </main>
+    <HomeFooter />
+  </div>
 </BaseLayout>
+
+<script src="../scripts/home.js"></script>

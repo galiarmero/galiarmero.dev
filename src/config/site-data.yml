@@ -51,6 +51,19 @@ menuOptions:
     anchorIn: '/'
   - title: Puzzle Scores
     link: '/puzzle-scores'
+homeNav:
+  sections:
+    - id: about
+      title: About
+    - id: latestBlogPosts
+      title: Latest Posts
+    - id: contact
+      title: Contact
+  siteLinks:
+    - title: Blog
+      link: '/blog'
+    - title: Puzzle Scores
+      link: '/puzzle-scores'
 socialMediaLinks:
   - id: github
     link: https://github.com/galiarmero

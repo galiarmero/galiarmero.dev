@@ -1,0 +1,34 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+
+interface Props {
+  intro: string
+  body: string
+  techSkills: string[]
+  closing: string
+}
+
+const { intro, body, techSkills, closing } = Astro.props
+
+const paragraphify = (text) =>
+  text
+    .split("\n\n")
+    .map((paragraph) => `<p>${paragraph}</p>`)
+    .join("")
+---
+
+<section id="about" class="home-section" data-nav-section="about">
+  <SectionHeading>About Me</SectionHeading>
+
+  <div class="hp-section-body">
+    <div class="about-block" data-reveal set:html={paragraphify(intro)} />
+    <hr class="about-hr" data-reveal />
+    <div class="about-block" data-reveal>
+      <div set:html={paragraphify(body)} />
+      <ul class="tech-skills-list">
+        {techSkills.map((skill) => <li class="bullet-item">{skill}</li>)}
+      </ul>
+    </div>
+    <div class="about-block" data-reveal set:html={paragraphify(closing)} />
+  </div>
+</section>
