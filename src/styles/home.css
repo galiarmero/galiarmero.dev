@@ -6,11 +6,12 @@
 
 :root {
   --home-top-bar-h: 75px;
-  /* Desktop top/bottom edge rhythm: 64px from the top edge to the 44px logo
+  /* Desktop top/bottom edge rhythm: 48px from the top edge to the 44px logo
      and 64px from the socials to the bottom edge, with 48px between the logo
      and the sidebar name. The main column starts at the same line as the name
-     (64 + 44 + 48 = 156px). */
-  --home-top-gap: 64px;
+     (48 + 44 + 48 = 140px). */
+  --home-top-gap: 48px;
+  --home-bottom-gap: 64px;
   --home-logo-h: 44px;
   --home-logo-name-gap: 48px;
   --home-content-top: calc(
@@ -82,7 +83,7 @@
     align-self: flex-start;
     min-height: 100vh;
     width: var(--home-sidebar-w);
-    padding: var(--home-content-top) 0 var(--home-top-gap);
+    padding: var(--home-content-top) 0 var(--home-bottom-gap);
     display: flex;
     flex-direction: column;
     z-index: 100;
