@@ -1,7 +1,11 @@
 import React, { useState } from "react"
 import Header from "./homepage/Header"
 
-const BlogPageHeader = ({ menuOptions = [], socialMediaLinks = [], hasMenu = false }) => {
+const BlogPageHeader = ({
+  menuOptions = [],
+  socialMediaLinks = [],
+  hasMenu = false,
+}) => {
   const [isMenuOpen, toggleMenu] = useState(false)
   const headerHeight = 75
 
