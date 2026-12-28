@@ -191,7 +191,7 @@
    when the section is active. */
 .home-nav-indicator {
   flex: none;
-  width: 16px;
+  width: 32px;
   height: 1px;
   margin-right: 16px;
   background-color: var(--textColor);
@@ -207,17 +207,18 @@
 
 .home-nav-link:hover .home-nav-indicator,
 .home-nav-link:focus-visible .home-nav-indicator {
-  width: 32px;
+  width: 64px;
   background-color: var(--headingColor);
 }
 
 .home-nav-link.is-active {
-  color: var(--accentColor);
+  color: var(--headingColor);
+  font-weight: 700;
 }
 
 .home-nav-link.is-active .home-nav-indicator {
-  width: 32px;
-  background-color: var(--accentColor);
+  width: 64px;
+  background-color: var(--headingColor);
 }
 
 /* Site links (sidebar + overlay) */
