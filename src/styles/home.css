@@ -368,6 +368,14 @@ body.no-scroll {
   padding-top: 0;
 }
 
+.home-content main > .home-section:first-child .hp-section-body {
+  margin-top: 0;
+}
+
+.home-content main > .home-section:first-child .about-block:first-child {
+  margin-top: 0;
+}
+
 @media (min-width: 1024px) {
   .home-section {
     scroll-margin-top: 0;

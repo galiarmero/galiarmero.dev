@@ -42,31 +42,32 @@ if (prefersReducedMotion) {
 }
 
 /* -------------------------------- Scrollspy ------------------------------- */
-// Mirrors the heuristics of the v1 homepage: pick the "current" section from
-// the observed intersection ratios, with tie-breakers for section
-// boundaries. The matching sidebar/overlay nav link gets .is-active.
+// The IntersectionObserver tells us when sections cross the viewport; the
+// active section is the last one whose top has crossed 35% of the viewport
+// height (or the last section once scrolled to the bottom). Using the top
+// offset instead of intersection ratios keeps this accurate when a section
+// is shorter than the viewport.
 
 const sections = Array.from(document.querySelectorAll("[data-nav-section]"))
 const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"))
-const sectionRatios = SECTION_IDS.reduce(
-  (ratios, id) => ({ ...ratios, [id]: 0 }),
-  {}
-)
 let currentSection = ""
 
 const updateActiveSection = () => {
-  const visible = SECTION_IDS.filter((id) => sectionRatios[id] > 0)
+  const referenceLine = window.innerHeight * 0.35
+  const atBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 2
 
-  let next = currentSection
-  if (visible.length === 1) {
-    next = visible[0]
-  } else if (visible.includes("about") && visible.includes("latestBlogPosts")) {
-    next = sectionRatios.latestBlogPosts >= 0.1 ? "latestBlogPosts" : "about"
-  } else if (
-    visible.includes("latestBlogPosts") &&
-    visible.includes("contact")
-  ) {
-    next = sectionRatios.contact >= 0.3 ? "contact" : "latestBlogPosts"
+  let next = SECTION_IDS[0]
+  if (atBottom) {
+    next = SECTION_IDS[SECTION_IDS.length - 1]
+  } else {
+    for (const id of SECTION_IDS) {
+      const section = document.getElementById(id)
+      if (section && section.getBoundingClientRect().top <= referenceLine) {
+        next = id
+      }
+    }
   }
 
   if (next === currentSection) return
@@ -78,17 +79,14 @@ const updateActiveSection = () => {
 }
 
 if (sections.length > 0) {
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        sectionRatios[entry.target.dataset.navSection] = entry.intersectionRatio
-      })
-      updateActiveSection()
-    },
-    { threshold: SPY_THRESHOLDS }
-  )
-
+  const spy = new IntersectionObserver(updateActiveSection, {
+    threshold: SPY_THRESHOLDS,
+  })
   sections.forEach((section) => spy.observe(section))
+
+  window.addEventListener("scroll", updateActiveSection, { passive: true })
+  window.addEventListener("resize", updateActiveSection)
+  updateActiveSection()
 }
 
 /* ------------------------------- Mobile menu ------------------------------ */

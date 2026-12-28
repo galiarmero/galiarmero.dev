@@ -1,6 +1,4 @@
 ---
-import SectionHeading from "./SectionHeading.astro"
-
 interface Props {
   intro: string
   body: string
@@ -18,8 +16,6 @@ const paragraphify = (text) =>
 ---
 
 <section id="about" class="home-section" data-nav-section="about">
-  <SectionHeading>About Me</SectionHeading>
-
   <div class="hp-section-body">
     <div class="about-block" data-reveal set:html={paragraphify(intro)} />
     <hr class="about-hr" data-reveal />
