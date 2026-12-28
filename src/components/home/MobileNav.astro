@@ -4,8 +4,6 @@ import SocialIcons from "./SocialIcons.astro"
 
 const { homeNav, socialMediaLinks } = siteData
 const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
-
-const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 ---
 
 <div class="home-mobile-bar">
@@ -45,14 +43,14 @@ const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 <div class="home-menu-overlay" id="home-menu-overlay" data-menu-overlay>
   <nav class="home-overlay-nav" aria-label="Sections">
     {
-      homeNav.sections.map((section, index) => (
+      homeNav.sections.map((section) => (
         <a
           class="home-overlay-link"
           data-nav-link={section.id}
           href={`#${section.id}`}
         >
-          <span class="home-nav-number">{navNumber(index)}</span>
           {section.title}
+          <span class="accent-dot">.</span>
         </a>
       ))
     }

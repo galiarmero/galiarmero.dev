@@ -171,22 +171,53 @@
 }
 
 .home-nav-link {
-  display: inline-block;
-  padding: 3px 0;
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
-  color: var(--headingColor);
+  padding: 3px 0;
+  color: var(--textColor);
   font-family: "JetBrainsMono-Regular", monospace;
   font-size: 0.85rem;
+  transition: color 0.3s var(--transitionTiming);
 }
 
-.home-nav-link .home-nav-number {
-  color: var(--accentColor);
-  margin-right: 0.4rem;
+.home-nav-link::after,
+.home-nav-link:hover::after {
+  content: none;
 }
 
-.home-nav-link.is-active,
-.home-nav-link:hover {
+/* Indicator line to the left of the label (brittanychiang.com style):
+   short and body-text colored by default, elongates and turns accent teal
+   when the section is active. */
+.home-nav-indicator {
+  flex: none;
+  width: 32px;
+  height: 1px;
+  margin-right: 16px;
+  background-color: var(--textColor);
+  transition:
+    width 0.3s var(--transitionTiming),
+    background-color 0.3s var(--transitionTiming);
+}
+
+.home-nav-link:hover,
+.home-nav-link:focus-visible {
+  color: var(--headingColor);
+}
+
+.home-nav-link:hover .home-nav-indicator,
+.home-nav-link:focus-visible .home-nav-indicator {
+  width: 64px;
+  background-color: var(--headingColor);
+}
+
+.home-nav-link.is-active {
   color: var(--accentColor);
+}
+
+.home-nav-link.is-active .home-nav-indicator {
+  width: 64px;
+  background-color: var(--accentColor);
 }
 
 /* Site links (sidebar + overlay) */
@@ -364,13 +395,6 @@ body.no-scroll {
   color: var(--headingColor);
   font-family: "Gilroy-ExtraBold", sans-serif;
   font-size: 1.6rem;
-}
-
-.home-overlay-link .home-nav-number {
-  color: var(--accentColor);
-  font-family: "JetBrainsMono-Regular", monospace;
-  font-size: 0.9rem;
-  margin-right: 0.4rem;
 }
 
 .home-overlay-link.is-active,

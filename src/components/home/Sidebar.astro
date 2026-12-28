@@ -4,8 +4,6 @@ import SocialIcons from "./SocialIcons.astro"
 
 const { profile, homeNav, socialMediaLinks } = siteData
 const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
-
-const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 ---
 
 <aside class="home-sidebar" aria-label="Site">
@@ -40,14 +38,17 @@ const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
 
   <nav class="home-nav" aria-label="Sections">
     {
-      homeNav.sections.map((section, index) => (
+      homeNav.sections.map((section) => (
         <a
           class="home-nav-link"
           data-nav-link={section.id}
           href={`#${section.id}`}
         >
-          <span class="home-nav-number">{navNumber(index)}</span>
-          {section.title}
+          <span class="home-nav-indicator" aria-hidden="true" />
+          <span class="home-nav-text">
+            {section.title}
+            <span class="accent-dot">.</span>
+          </span>
         </a>
       ))
     }
