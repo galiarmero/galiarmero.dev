@@ -174,7 +174,7 @@
 }
 
 .home-sidebar-socials {
-  margin-top: 1.5rem;
+  margin-top: auto;
 }
 
 /* Socials */
@@ -202,13 +202,6 @@
 
 .home-social-link:hover::after {
   content: none;
-}
-
-.home-sidebar-footer {
-  margin-top: auto;
-  padding-top: 2rem;
-  font-size: 0.8rem;
-  color: var(--textColor);
 }
 
 /* ------------------------------------------------------------- Mobile bar */

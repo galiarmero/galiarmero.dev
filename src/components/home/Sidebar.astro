@@ -2,7 +2,7 @@
 import siteData from "../../config/site-data.yml"
 import SocialIcons from "./SocialIcons.astro"
 
-const { profile, homeNav, socialMediaLinks, copyrightYear } = siteData
+const { profile, homeNav, socialMediaLinks } = siteData
 const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
 
 const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
@@ -61,8 +61,4 @@ const navNumber = (index) => `${String(index + 1).padStart(2, "0")}.`
   </div>
 
   <SocialIcons links={visibleSocials} className="home-sidebar-socials" />
-
-  <div class="home-sidebar-footer">
-    <span>&copy; {copyrightYear} {profile.name}</span>
-  </div>
 </aside>
