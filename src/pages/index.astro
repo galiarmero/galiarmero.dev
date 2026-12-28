@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content"
 import BaseLayout from "../layouts/BaseLayout.astro"
-import Header from "../components/home/Header.astro"
 import Sidebar from "../components/home/Sidebar.astro"
 import MobileNav from "../components/home/MobileNav.astro"
 import AboutSection from "../components/home/AboutSection.astro"
@@ -38,7 +37,6 @@ const posts = allPosts
   sharingAltText={`${profile.greeting} ${profile.name}. ${profile.tagline}`}
   scrollBehavior="smooth"
 >
-  <Header />
   <MobileNav />
   <div class="home-shell">
     <div class="home-layout">

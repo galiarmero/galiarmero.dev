@@ -111,30 +111,11 @@
   transition: 100ms ease-out;
 }
 
-/* Desktop logo header: fixed in the top margin, aligned with the sidebar's
-   left edge (same centered 1280px width and 48px gutters as .home-shell).
-   Hidden below 1024px, where the mobile top bar shows the logo instead. */
-.home-header {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .home-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 101;
-    display: flex;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: var(--home-top-gap) 48px 0;
-    pointer-events: none;
-  }
-
-  .home-header .home-logo-link {
-    pointer-events: auto;
-  }
+/* Sit in the top margin above the content line, aligned to the sidebar edge */
+.home-sidebar .home-logo-link {
+  position: absolute;
+  top: var(--home-top-gap);
+  left: 0;
 }
 
 .home-name {
