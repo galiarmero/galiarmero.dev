@@ -191,7 +191,7 @@
    when the section is active. */
 .home-nav-indicator {
   flex: none;
-  width: 32px;
+  width: 16px;
   height: 1px;
   margin-right: 16px;
   background-color: var(--textColor);
@@ -207,7 +207,7 @@
 
 .home-nav-link:hover .home-nav-indicator,
 .home-nav-link:focus-visible .home-nav-indicator {
-  width: 64px;
+  width: 32px;
   background-color: var(--headingColor);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .home-nav-link.is-active .home-nav-indicator {
-  width: 64px;
+  width: 32px;
   background-color: var(--accentColor);
 }
 
