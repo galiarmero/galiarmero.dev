@@ -176,7 +176,8 @@
   align-self: flex-start;
   padding: 3px 0;
   color: var(--textColor);
-  font-family: inherit;
+  font-family: "Gilroy-Light", sans-serif;
+  font-weight: 300;
   font-size: 0.85rem;
   transition: color 0.3s var(--transitionTiming);
 }
@@ -213,7 +214,8 @@
 
 .home-nav-link.is-active {
   color: var(--headingColor);
-  font-weight: 700;
+  font-family: "Gilroy-ExtraBold", sans-serif;
+  font-weight: 400;
 }
 
 .home-nav-link.is-active .home-nav-indicator {
