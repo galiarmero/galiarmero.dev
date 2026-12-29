@@ -178,6 +178,7 @@
   color: var(--textColor);
   font-family: "JetBrainsMono-Regular", monospace;
   font-size: 0.85rem;
+  font-variant-caps: small-caps;
   transition: color 0.3s var(--transitionTiming);
 }
 
