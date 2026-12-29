@@ -60,6 +60,8 @@ homeNav:
     - id: contact
       title: Contact
   siteLinks:
+    - title: Home
+      link: '/'
     - title: Blog
       link: '/blog'
     - title: Puzzle Scores

@@ -235,10 +235,15 @@
 }
 
 /* External page links (sidebar + mobile overlay): stacked rows under a
-   hairline divider with a trailing external-link arrow. */
+   hairline divider with a trailing external-link arrow. Sidebar group is
+   pinned to the bottom, just above the socials. */
 
 .home-external-links {
   margin-top: 28px;
+}
+
+.home-sidebar-pages {
+  margin-top: auto;
 }
 
 .home-external-divider {
@@ -260,9 +265,22 @@
   align-items: center;
   padding: 2px 0;
   color: var(--textColor);
-  font-family: "JetBrainsMono-Regular", monospace;
-  font-size: 0.85rem;
+  font-family: "ClearSans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1.6;
+  transition: color 0.3s var(--transitionTiming);
+}
+
+.home-site-links a:hover {
+  color: var(--headingColor);
+}
+
+.home-site-links a.is-active {
+  color: var(--headingColor);
+  font-weight: 700;
+  -webkit-text-stroke: 0.5px currentColor;
 }
 
 .home-external-icon {
@@ -274,8 +292,12 @@
   color: var(--accentColor);
 }
 
+.home-sidebar-pages .home-site-links a {
+  padding: 3px 0;
+}
+
 .home-sidebar-socials {
-  margin-top: auto;
+  margin-top: 24px;
 }
 
 /* Socials */
