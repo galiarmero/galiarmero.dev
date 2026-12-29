@@ -17,9 +17,9 @@
   --home-content-top: calc(
     var(--home-top-gap) + var(--home-logo-h) + var(--home-logo-name-gap)
   );
-  /* Column split (brittanychiang.com uses 48% / 52%; currently trying 45/55). */
-  --home-sidebar-w: 45%;
-  --home-content-w: 55%;
+  /* Column split (brittanychiang.com uses 48% / 52%; currently trying 42/58). */
+  --home-sidebar-w: 42%;
+  --home-content-w: 58%;
 }
 
 /* ------------------------------------------------------------------ Layout */
