@@ -177,8 +177,9 @@
   padding: 3px 0;
   color: var(--textColor);
   font-family: "ClearSans", sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 500;
+  letter-spacing: 0.04em;
   transition: color 0.3s var(--transitionTiming);
 }
 
