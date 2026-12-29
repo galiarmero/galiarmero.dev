@@ -43,6 +43,22 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: "ClearSans";
+  src: url("/fonts/ClearSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "ClearSans";
+  src: url("/fonts/ClearSans-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
+
 * {
   margin: 0;
   padding: 0;
