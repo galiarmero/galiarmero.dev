@@ -224,19 +224,9 @@
   background-color: var(--headingColor);
 }
 
-/* Dot only appears next to the currently selected section (hidden rather
-   than removed so the label width does not jump when selection changes). */
-.home-nav-link .accent-dot {
-  visibility: hidden;
-}
-
-.home-nav-link.is-active .accent-dot {
-  visibility: visible;
-}
-
-/* External page links (sidebar + mobile overlay): stacked rows under a
-   hairline divider with a trailing external-link arrow. Sidebar group is
-   pinned to the bottom, just above the socials. */
+/* Page links (sidebar + mobile overlay): stacked rows under a hairline
+   divider, pinned to the bottom just above the socials. Each label gets a
+   teal period; the current page is highlighted and bold. */
 
 .home-external-links {
   margin-top: 28px;
@@ -283,21 +273,12 @@
   -webkit-text-stroke: 0.5px currentColor;
 }
 
-.home-external-icon {
-  display: block;
-  flex: none;
-  width: 11px;
-  height: 11px;
-  margin-left: 4px;
-  color: var(--accentColor);
-}
-
 .home-sidebar-pages .home-site-links a {
   padding: 3px 0;
 }
 
 .home-sidebar-socials {
-  margin-top: 24px;
+  margin-top: 36px;
 }
 
 /* Socials */
@@ -459,14 +440,6 @@ body.no-scroll {
 .home-overlay-link.is-active,
 .home-overlay-link:hover {
   color: var(--accentColor);
-}
-
-.home-overlay-link .accent-dot {
-  visibility: hidden;
-}
-
-.home-overlay-link.is-active .accent-dot {
-  visibility: visible;
 }
 
 .home-overlay-divider {

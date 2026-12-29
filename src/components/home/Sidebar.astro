@@ -46,10 +46,7 @@ const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
           href={`#${section.id}`}
         >
           <span class="home-nav-indicator" aria-hidden="true" />
-          <span class="home-nav-text">
-            {section.title}
-            <span class="accent-dot">.</span>
-          </span>
+          <span class="home-nav-text">{section.title}</span>
         </a>
       ))
     }
