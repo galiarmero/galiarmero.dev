@@ -42,7 +42,17 @@ export function buildCalendar(days, window) {
     let firstOfMonth = null
 
     for (let weekday = 0; weekday < 7; weekday++) {
-      if (cursor < from || cursor > to) {
+      if (cursor < from) {
+        // Complete the oldest week (GitHub-style): leading days before the
+        // trailing-year window render as empty (level 0) cells.
+        weekDays.push({
+          date: toISODate(cursor),
+          score: 0,
+          level: 0,
+          meta: {},
+          outside: true,
+        })
+      } else if (cursor > to) {
         weekDays.push(null)
       } else {
         const date = toISODate(cursor)
