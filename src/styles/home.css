@@ -872,7 +872,7 @@ body.no-scroll {
   margin-bottom: 6px;
   min-height: 13px;
   font-family: "ClearSans", sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   color: var(--textColor);
 }
 
@@ -892,7 +892,7 @@ body.no-scroll {
   grid-template-rows: repeat(7, minmax(0, 1fr));
   row-gap: var(--dailies-gap);
   font-family: "ClearSans", sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   line-height: 1;
   color: var(--textColor);
   text-align: right;
