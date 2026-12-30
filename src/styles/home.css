@@ -594,7 +594,7 @@ body.no-scroll {
 
 .hp-section-heading {
   font-size: 1rem;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
   position: relative;
 }
 
@@ -613,7 +613,7 @@ body.no-scroll {
 }
 
 .hp-section-body {
-  margin-top: 100px;
+  margin-top: 16px;
 }
 
 /* About */
@@ -788,7 +788,7 @@ body.no-scroll {
 /* Contact */
 
 .contact-section .hp-section-body {
-  margin-top: 80px;
+  margin-top: 16px;
   text-align: center;
 }
 
