@@ -35,12 +35,6 @@ const cellTitle = (day) => {
           <div class="dailies-chart" data-dataset={dataset.id}>
             <div class="dailies-chart-header">
               <h3 class="dailies-chart-title">{dataset.label}</h3>
-              {dataset.available && (
-                <span class="dailies-chart-total">
-                  {dataset.total.toLocaleString("en-US")} {dataset.unit} in the
-                  last year
-                </span>
-              )}
             </div>
 
             {dataset.available && dataset.calendar ? (
@@ -89,17 +83,23 @@ const cellTitle = (day) => {
                   </div>
                 </div>
 
-                <div class="dailies-legend" aria-hidden="true">
-                  <span>Less</span>
-                  <span class="dailies-legend-cells">
-                    {[0, 1, 2, 3, 4].map((level) => (
-                      <span
-                        class="dailies-cell dailies-legend-cell"
-                        data-level={level}
-                      />
-                    ))}
+                <div class="dailies-footer">
+                  <span class="dailies-chart-summary">
+                    {dataset.total.toLocaleString("en-US")} {dataset.unit} in
+                    the last year
                   </span>
-                  <span>More</span>
+                  <div class="dailies-legend" aria-hidden="true">
+                    <span>Less</span>
+                    <span class="dailies-legend-cells">
+                      {[0, 1, 2, 3, 4].map((level) => (
+                        <span
+                          class="dailies-cell dailies-legend-cell"
+                          data-level={level}
+                        />
+                      ))}
+                    </span>
+                    <span>More</span>
+                  </div>
                 </div>
               </div>
             ) : (

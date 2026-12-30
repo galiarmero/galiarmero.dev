@@ -858,12 +858,21 @@ body.no-scroll {
   color: var(--headingColor);
 }
 
-.dailies-chart-total {
+.dailies-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+  padding-left: calc(var(--dailies-gutter) + var(--dailies-gutter-gap));
+}
+
+.dailies-chart-summary {
   font-family: "ClearSans", sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--textColor);
-  white-space: nowrap;
 }
 
 .dailies-months {
@@ -946,10 +955,9 @@ body.no-scroll {
 
 .dailies-legend {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
+  margin-left: auto;
   font-family: "ClearSans", sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.02em;
