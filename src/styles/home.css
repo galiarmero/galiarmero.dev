@@ -822,6 +822,7 @@ body.no-scroll {
 
 .dailies-chart {
   --dailies-gap: 2px;
+  --dailies-row-gap: 1px;
   --dailies-gutter: 0px;
   --dailies-gutter-gap: 0px;
   --dailies-c0: var(--subtleLineColor);
@@ -834,6 +835,7 @@ body.no-scroll {
 @media (min-width: 768px) {
   .dailies-chart {
     --dailies-gap: 3px;
+    --dailies-row-gap: 2px;
     --dailies-gutter: 24px;
     --dailies-gutter-gap: 6px;
   }
@@ -890,7 +892,7 @@ body.no-scroll {
   width: var(--dailies-gutter);
   margin-right: var(--dailies-gutter-gap);
   grid-template-rows: repeat(7, minmax(0, 1fr));
-  row-gap: var(--dailies-gap);
+  row-gap: var(--dailies-row-gap);
   font-family: "ClearSans", sans-serif;
   font-size: 0.7rem;
   line-height: 1;
@@ -916,7 +918,7 @@ body.no-scroll {
   display: grid;
   grid-template-columns: repeat(var(--dailies-weeks), minmax(0, 1fr));
   column-gap: var(--dailies-gap);
-  row-gap: var(--dailies-gap);
+  row-gap: var(--dailies-row-gap);
 }
 
 .dailies-cell {
