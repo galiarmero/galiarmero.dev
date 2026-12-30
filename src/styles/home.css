@@ -550,7 +550,7 @@ body.no-scroll {
 /* ---------------------------------------------------------------- Sections */
 
 .home-section {
-  padding: 60px 0;
+  padding: 36px 0;
   position: relative;
   scroll-margin-top: calc(var(--home-top-bar-h) + 15px);
 }
