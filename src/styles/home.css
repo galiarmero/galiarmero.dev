@@ -841,6 +841,14 @@ body.no-scroll {
   }
 }
 
+/* Tentative Strava palette (planned orange ramp; colors still TBD). */
+.dailies-chart[data-dataset="strava"] {
+  --dailies-c1: #4a1e00;
+  --dailies-c2: #8c3700;
+  --dailies-c3: #c94a00;
+  --dailies-c4: #fc5200;
+}
+
 .dailies-chart-header {
   display: flex;
   flex-wrap: wrap;

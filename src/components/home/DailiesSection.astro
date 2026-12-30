@@ -15,11 +15,10 @@ const dailies = (await getDailies()).map((dataset) => ({
     : null,
 }))
 
-const cellTitle = (day) => {
-  const label =
-    day.score === 0
-      ? "No contributions"
-      : `${day.score.toLocaleString("en-US")} contribution${day.score === 1 ? "" : "s"}`
+const cellTitle = (dataset, day) => {
+  const label = dataset.describeDay
+    ? dataset.describeDay(day)
+    : `${day.score.toLocaleString("en-US")} ${dataset.unit}`
   return `${label} on ${formatDate(day.date)}`
 }
 ---
@@ -115,7 +114,9 @@ const cellTitle = (day) => {
                             class="dailies-cell"
                             data-level={day.level}
                             style={`grid-column: ${weekIndex + 1}; grid-row: ${weekday + 1}`}
-                            title={day.outside ? undefined : cellTitle(day)}
+                            title={
+                              day.outside ? undefined : cellTitle(dataset, day)
+                            }
                             aria-hidden="true"
                           />
                         ) : null

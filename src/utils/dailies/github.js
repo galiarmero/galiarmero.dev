@@ -105,4 +105,8 @@ export default {
   href: githubLink || `https://github.com/${githubUsername}`,
   calibrate: "direct",
   fetch: fetchGitHubContributions,
+  describeDay(day) {
+    if (day.score === 0) return "No contributions"
+    return `${day.score.toLocaleString("en-US")} contribution${day.score === 1 ? "" : "s"}`
+  },
 }

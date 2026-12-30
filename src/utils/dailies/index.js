@@ -3,9 +3,10 @@
 // { id, label, unit, calibrate, options?, fetch(window) } where fetch returns a
 // Map<"YYYY-MM-DD", { score, level?, meta? }>. See DAILIES_PLAN.md.
 import github from "./github.js"
+import strava from "./strava.js"
 import { calibrateDays } from "./calibrate.js"
 
-const PLUGINS = [github]
+const PLUGINS = [github, strava]
 
 export const toISODate = (date) => date.toISOString().slice(0, 10)
 
@@ -78,12 +79,20 @@ export async function getDailies(now = new Date()) {
       meta: entry.meta,
     }))
 
+    const summary = plugin.summarize
+      ? plugin.summarize(days)
+      : {
+          total: days.reduce((sum, day) => sum + day.score, 0),
+          unit: plugin.unit,
+        }
+
     return {
       ...base,
+      ...summary,
       available: true,
       days,
-      total: days.reduce((sum, day) => sum + day.score, 0),
       window,
+      describeDay: plugin.describeDay,
     }
   })
 }
