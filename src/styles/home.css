@@ -871,16 +871,9 @@ body.no-scroll {
   padding-left: calc(var(--dailies-gutter) + var(--dailies-gutter-gap));
   margin-bottom: 6px;
   min-height: 13px;
-  font-family: "JetBrainsMono-Regular", monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.02em;
+  font-family: "ClearSans", sans-serif;
+  font-size: 0.6rem;
   color: var(--textColor);
-}
-
-@media (min-width: 768px) {
-  .dailies-months {
-    font-size: 0.65rem;
-  }
 }
 
 .dailies-month {
