@@ -58,9 +58,18 @@ export function calibrateDays(days, strategy = "quartile", options = {}) {
     return scores.map((score) => (score > 0 ? 2 : 0))
   }
 
-  const p25 = quantile(activeScores, 0.25)
-  const p50 = quantile(activeScores, 0.5)
-  const p75 = quantile(activeScores, 0.75)
+  let p25 = quantile(activeScores, 0.25)
+  let p50 = quantile(activeScores, 0.5)
+  let p75 = quantile(activeScores, 0.75)
+
+  // Discrete/low-variety scores can make quartile thresholds tie (e.g. over
+  // half the days have exactly 1 puzzle). Nudge ties up to the next distinct
+  // score so intermediate shades are not left unused.
+  const distinct = [...new Set(activeScores)].sort((a, b) => a - b)
+  const nextDistinct = (value) =>
+    distinct.find((candidate) => candidate > value)
+  if (p50 <= p25) p50 = nextDistinct(p25) ?? p25
+  if (p75 <= p50) p75 = nextDistinct(p50) ?? p50
 
   let levels = scores.map((score) => {
     if (score <= 0) return 0

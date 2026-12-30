@@ -4,9 +4,10 @@
 // Map<"YYYY-MM-DD", { score, level?, meta? }>. See DAILIES_PLAN.md.
 import github from "./github.js"
 import strava from "./strava.js"
+import puzzles from "./puzzles.js"
 import { calibrateDays } from "./calibrate.js"
 
-const PLUGINS = [github, strava]
+const PLUGINS = [github, strava, puzzles]
 
 export const toISODate = (date) => date.toISOString().slice(0, 10)
 

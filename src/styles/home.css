@@ -849,6 +849,14 @@ body.no-scroll {
   --dailies-c4: #fc5200;
 }
 
+/* Daily puzzles palette: pastel purple inspired by Minute Cryptic. */
+.dailies-chart[data-dataset="puzzles"] {
+  --dailies-c1: #2b1d52;
+  --dailies-c2: #4b2f8a;
+  --dailies-c3: #7a52c9;
+  --dailies-c4: #b99df5;
+}
+
 .dailies-chart-header {
   display: flex;
   flex-wrap: wrap;
