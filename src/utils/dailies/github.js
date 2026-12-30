@@ -102,6 +102,7 @@ export default {
   id: "github",
   label: "GitHub Contributions",
   unit: "contributions",
+  href: githubLink || `https://github.com/${githubUsername}`,
   calibrate: "direct",
   fetch: fetchGitHubContributions,
 }

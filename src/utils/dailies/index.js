@@ -40,7 +40,12 @@ export async function getDailies(now = new Date()) {
 
   return PLUGINS.map((plugin, index) => {
     const result = results[index]
-    const base = { id: plugin.id, label: plugin.label, unit: plugin.unit }
+    const base = {
+      id: plugin.id,
+      label: plugin.label,
+      unit: plugin.unit,
+      href: plugin.href,
+    }
 
     if (result.status === "rejected" || !result.value) {
       const reason = result.status === "rejected" ? result.reason : null

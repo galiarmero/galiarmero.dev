@@ -37,19 +37,44 @@ const cellTitle = (day) => {
           <div class="dailies-chart" data-dataset={dataset.id}>
             <div class="dailies-chart-header">
               <h3 class="dailies-chart-title">
-                {icons[dataset.id] && (
-                  <svg
-                    class="dailies-chart-icon"
-                    aria-hidden="true"
-                    viewBox={icons[dataset.id].viewBox}
-                    width="1em"
-                    height="1em"
-                    fill="currentColor"
+                {dataset.href ? (
+                  <a
+                    class="dailies-chart-link"
+                    href={dataset.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <path d={icons[dataset.id].d} />
-                  </svg>
+                    {icons[dataset.id] && (
+                      <svg
+                        class="dailies-chart-icon"
+                        aria-hidden="true"
+                        viewBox={icons[dataset.id].viewBox}
+                        width="1em"
+                        height="1em"
+                        fill="currentColor"
+                      >
+                        <path d={icons[dataset.id].d} />
+                      </svg>
+                    )}
+                    {dataset.label}
+                  </a>
+                ) : (
+                  <>
+                    {icons[dataset.id] && (
+                      <svg
+                        class="dailies-chart-icon"
+                        aria-hidden="true"
+                        viewBox={icons[dataset.id].viewBox}
+                        width="1em"
+                        height="1em"
+                        fill="currentColor"
+                      >
+                        <path d={icons[dataset.id].d} />
+                      </svg>
+                    )}
+                    {dataset.label}
+                  </>
                 )}
-                {dataset.label}
               </h3>
             </div>
 

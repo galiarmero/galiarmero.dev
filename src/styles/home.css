@@ -861,6 +861,22 @@ body.no-scroll {
   color: var(--headingColor);
 }
 
+.dailies-chart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+}
+
+.dailies-chart-link::after {
+  content: none;
+}
+
+.dailies-chart-link:hover,
+.dailies-chart-link:focus-visible {
+  color: var(--accentColor);
+}
+
 .dailies-chart-icon {
   flex: none;
   width: 1.05em;
