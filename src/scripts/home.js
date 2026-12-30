@@ -15,17 +15,31 @@ if (prefersReducedMotion) {
   document.documentElement.style.scrollBehavior = "auto"
 }
 
-// Reveal styles only hide content when JS is available, so the page stays
-// fully visible without JavaScript.
-document.documentElement.classList.add("js")
+// Reveal styles only hide content when JS is available (index.astro adds the
+// `js` class inline before first paint), so the page stays fully visible
+// without JavaScript.
 
-/* ---------------------------- Reveal on scroll ---------------------------- */
+/* ---------------------------- Reveal animations --------------------------- */
 
-const revealTargets = document.querySelectorAll("[data-reveal]")
+const loadRevealItems = Array.from(
+  document.querySelectorAll('[data-reveal="load"]')
+)
+const revealTargets = document.querySelectorAll(
+  '[data-reveal]:not([data-reveal="load"])'
+)
+const LOAD_REVEAL_DELAYS = [200, 350, 500]
 
 if (prefersReducedMotion) {
+  loadRevealItems.forEach((element) => element.classList.add("has-appeared"))
   revealTargets.forEach((element) => element.classList.add("has-appeared"))
 } else {
+  loadRevealItems.forEach((element, index) => {
+    window.setTimeout(
+      () => element.classList.add("has-appeared"),
+      LOAD_REVEAL_DELAYS[index % LOAD_REVEAL_DELAYS.length]
+    )
+  })
+
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {

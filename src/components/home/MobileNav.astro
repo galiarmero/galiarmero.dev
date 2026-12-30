@@ -1,10 +1,15 @@
 ---
 import siteData from "../../config/site-data.yml"
-import SocialIcons from "./SocialIcons.astro"
-import ExternalLinks from "./ExternalLinks.astro"
 
-const { homeNav, socialMediaLinks } = siteData
-const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
+const { homeNav } = siteData
+
+const normalizePath = (path) => path.replace(/\/+$/, "") || "/"
+const currentPath = normalizePath(Astro.url.pathname)
+const isActiveLink = (href) => {
+  const target = normalizePath(href)
+  if (target === "/") return currentPath === "/"
+  return currentPath === target || currentPath.startsWith(`${target}/`)
+}
 ---
 
 <div class="home-mobile-bar">
@@ -35,30 +40,27 @@ const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
     aria-controls="home-menu-overlay"
     aria-label="Toggle menu"
   >
-    <span class="burger-line"></span>
-    <span class="burger-line"></span>
-    <span class="burger-line"></span>
+    <span class="home-burger-box">
+      <span class="home-burger-inner"></span>
+    </span>
   </button>
 </div>
 
 <div class="home-menu-overlay" id="home-menu-overlay" data-menu-overlay>
-  <nav class="home-overlay-nav" aria-label="Sections">
+  <nav class="home-overlay-nav" aria-label="Pages">
     {
-      homeNav.sections.map((section) => (
-        <a
-          class="home-overlay-link"
-          data-nav-link={section.id}
-          href={`#${section.id}`}
-        >
-          {section.title}
-        </a>
-      ))
+      homeNav.siteLinks.map((siteLink) => {
+        const active = isActiveLink(siteLink.link)
+        return (
+          <a
+            class:list={["home-overlay-link", { "is-active": active }]}
+            href={siteLink.link}
+            aria-current={active ? "page" : undefined}
+          >
+            {siteLink.title}
+          </a>
+        )
+      })
     }
   </nav>
-
-  <div class="home-overlay-divider"></div>
-
-  <ExternalLinks />
-
-  <SocialIcons links={visibleSocials} className="home-overlay-socials" />
 </div>

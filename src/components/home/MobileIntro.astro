@@ -1,0 +1,19 @@
+---
+import siteData from "../../config/site-data.yml"
+import SocialIcons from "./SocialIcons.astro"
+
+const { profile, socialMediaLinks } = siteData
+const visibleSocials = socialMediaLinks.filter(({ isHidden }) => !isHidden)
+---
+
+<div class="home-mobile-intro">
+  <p class="home-mobile-name" data-reveal="load">
+    <a class="home-name-link" href="/"
+      >{profile.name}<span class="accent-dot">.</span></a
+    >
+  </p>
+  <p class="home-mobile-tagline" data-reveal="load">{profile.tagline}</p>
+  <div class="home-mobile-socials" data-reveal="load">
+    <SocialIcons links={visibleSocials} />
+  </div>
+</div>

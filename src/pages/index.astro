@@ -3,6 +3,7 @@ import { getCollection } from "astro:content"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Sidebar from "../components/home/Sidebar.astro"
 import MobileNav from "../components/home/MobileNav.astro"
+import MobileIntro from "../components/home/MobileIntro.astro"
 import AboutSection from "../components/home/AboutSection.astro"
 import LatestPosts from "../components/home/LatestPosts.astro"
 import ContactSection from "../components/home/ContactSection.astro"
@@ -37,11 +38,15 @@ const posts = allPosts
   sharingAltText={`${profile.greeting} ${profile.name}. ${profile.tagline}`}
   scrollBehavior="smooth"
 >
+  <script is:inline>
+    document.documentElement.classList.add("js")
+  </script>
   <MobileNav />
   <div class="home-shell">
     <div class="home-layout">
       <Sidebar />
       <div class="home-content">
+        <MobileIntro />
         <main>
           <AboutSection
             intro={profile.aboutIntro}

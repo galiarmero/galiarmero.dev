@@ -6,7 +6,10 @@ interface Props {
 const { isCentered = false } = Astro.props
 ---
 
-<h2 class:list={["hp-section-heading", { "is-centered": isCentered }]}>
+<h2
+  class:list={["hp-section-heading", { "is-centered": isCentered }]}
+  data-reveal
+>
   <slot />
   <span class="accent-dot">.</span>
 </h2>
