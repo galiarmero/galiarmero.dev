@@ -853,10 +853,10 @@ body.no-scroll {
    dark muted violet (low) to a bright luminous purple (high) so it pops on
    the dark background like the other charts. */
 .dailies-chart[data-dataset="puzzles"] {
-  --dailies-c1: #453b54;
-  --dailies-c2: #614785;
-  --dailies-c3: #8251c8;
-  --dailies-c4: #b98ef6;
+  --dailies-c1: #382c61;
+  --dailies-c2: #533596;
+  --dailies-c3: #7c4dff;
+  --dailies-c4: #c77dff;
 }
 
 .dailies-chart-header {
