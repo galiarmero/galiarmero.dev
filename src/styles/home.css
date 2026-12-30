@@ -949,6 +949,30 @@ body.no-scroll {
   background-color: var(--dailies-c4);
 }
 
+.dailies-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: "ClearSans", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--textColor);
+}
+
+.dailies-legend-cells {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dailies-legend-cell {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  aspect-ratio: auto;
+}
+
 .dailies-unavailable {
   font-size: 0.85rem;
   color: var(--textColor);

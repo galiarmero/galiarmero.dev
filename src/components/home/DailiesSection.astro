@@ -27,7 +27,7 @@ const cellTitle = (day) => {
 
   <div class="hp-section-body">
     <p class="dailies-intro" data-reveal>
-      Here's what I've been up to these days 👇
+      Here's what I've been up to lately 👇
     </p>
     <div class="dailies-list" data-reveal>
       {
@@ -87,6 +87,19 @@ const cellTitle = (day) => {
                       )
                     )}
                   </div>
+                </div>
+
+                <div class="dailies-legend" aria-hidden="true">
+                  <span>Less</span>
+                  <span class="dailies-legend-cells">
+                    {[0, 1, 2, 3, 4].map((level) => (
+                      <span
+                        class="dailies-cell dailies-legend-cell"
+                        data-level={level}
+                      />
+                    ))}
+                  </span>
+                  <span>More</span>
                 </div>
               </div>
             ) : (
