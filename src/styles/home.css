@@ -958,7 +958,7 @@ body.no-scroll {
 
 .dailies-legend-cells {
   display: inline-flex;
-  gap: 2px;
+  gap: 3px;
 }
 
 .dailies-legend-cell {
