@@ -670,8 +670,14 @@ body.no-scroll {
 }
 
 .hp-card-heading {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   letter-spacing: 0.08rem;
+}
+
+@media (min-width: 1024px) {
+  .hp-card-heading {
+    font-size: 1.4rem;
+  }
 }
 
 .hp-card-heading a {
