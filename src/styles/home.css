@@ -593,26 +593,14 @@ body.no-scroll {
 }
 
 .hp-section-heading {
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-bottom: 32px;
   position: relative;
 }
 
-@media (min-width: 480px) {
-  .hp-section-heading {
-    font-size: 1rem;
-  }
-}
-
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .hp-section-heading {
     font-size: 1.1rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hp-section-heading {
-    font-size: 1.25rem;
   }
 }
 
