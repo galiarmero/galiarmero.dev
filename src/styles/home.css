@@ -426,7 +426,7 @@
 
 .home-menu-overlay {
   position: fixed;
-  top: var(--home-top-bar-h);
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
@@ -442,6 +442,10 @@
   align-items: center;
   padding: 2rem 24px;
   overflow-y: auto;
+}
+
+body.no-scroll .home-mobile-bar {
+  background-color: transparent;
 }
 
 @media (min-width: 768px) {
