@@ -849,13 +849,12 @@ body.no-scroll {
   --dailies-c4: #fc5200;
 }
 
-/* Daily puzzles palette: bright ube purple (#7c4dff) for level 4, fading
-   lower scores toward the page background so the quietest days nearly
-   disappear on the dark theme. */
+/* Daily puzzles palette: bright ube purple (#7c4dff) for level 4, stepping
+   down through darker, more muted violet shades for lower scores. */
 .dailies-chart[data-dataset="puzzles"] {
-  --dailies-c1: #23235f;
-  --dailies-c2: #3c2f8c;
-  --dailies-c3: #5a3dc1;
+  --dailies-c1: #382e56;
+  --dailies-c2: #4a3190;
+  --dailies-c3: #5e2bd9;
   --dailies-c4: #7c4dff;
 }
 
