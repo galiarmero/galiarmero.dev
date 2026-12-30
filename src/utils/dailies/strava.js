@@ -79,6 +79,7 @@ export default {
   id: "strava",
   label: "Strava Activities",
   unit: "activities",
+  href: "https://www.strava.com/athletes/34457655",
   calibrate: "quartile",
   fetch: fetchStravaActivities,
   summarize(days) {

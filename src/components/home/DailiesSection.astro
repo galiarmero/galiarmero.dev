@@ -40,8 +40,14 @@ const cellTitle = (dataset, day) => {
                   <a
                     class="dailies-chart-link"
                     href={dataset.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={
+                      dataset.href.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel={
+                      dataset.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                   >
                     {icons[dataset.id] && (
                       <svg

@@ -46,6 +46,7 @@ export default {
   id: "puzzles",
   label: "Daily Puzzles",
   unit: "puzzles solved",
+  href: "/puzzle-scores",
   calibrate: "quartile",
   fetch: fetchPuzzleScores,
   describeDay(day) {
