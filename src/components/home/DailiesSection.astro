@@ -1,9 +1,11 @@
 ---
 import SectionHeading from "./SectionHeading.astro"
+import { icons as iconMap } from "./icons.js"
 import { getDailies } from "../../utils/dailies/index.js"
 import { buildCalendar } from "../../utils/dailies/calendar.js"
 import { formatDate } from "../../utils"
 
+const icons: Record<string, { viewBox: string; d: string }> = iconMap
 const WEEKDAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""]
 
 const dailies = (await getDailies()).map((dataset) => ({
@@ -34,7 +36,21 @@ const cellTitle = (day) => {
         dailies.map((dataset) => (
           <div class="dailies-chart" data-dataset={dataset.id}>
             <div class="dailies-chart-header">
-              <h3 class="dailies-chart-title">{dataset.label}</h3>
+              <h3 class="dailies-chart-title">
+                {icons[dataset.id] && (
+                  <svg
+                    class="dailies-chart-icon"
+                    aria-hidden="true"
+                    viewBox={icons[dataset.id].viewBox}
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                  >
+                    <path d={icons[dataset.id].d} />
+                  </svg>
+                )}
+                {dataset.label}
+              </h3>
             </div>
 
             {dataset.available && dataset.calendar ? (

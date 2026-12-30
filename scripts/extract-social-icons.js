@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // One-time scaffolding tool for the v2 homepage: extracts the inline SVG
-// path data for the social link icons from react-icons/fa (Font Awesome 5
-// Free) and writes it into src/components/home/SocialIcons.astro, so the
+// path data for the social and Dailies icons from react-icons/fa (Font
+// Awesome 5 Free) and writes it into src/components/home/icons.js, so the
 // new homepage ships plain inline SVGs instead of react-icons.
 //
 // Usage: node scripts/extract-social-icons.js
@@ -15,11 +15,13 @@ const ICONS = {
   stackoverflow: "FaStackOverflow",
   twitter: "FaTwitter",
   instagram: "FaInstagram",
+  strava: "FaStrava",
+  puzzles: "FaPuzzlePiece",
 }
 
 const repoRoot = path.join(__dirname, "..")
 const sourcePath = path.join(repoRoot, "node_modules/react-icons/fa/index.mjs")
-const targetPath = path.join(repoRoot, "src/components/home/SocialIcons.astro")
+const targetPath = path.join(repoRoot, "src/components/home/icons.js")
 
 const source = readFileSync(sourcePath, "utf8")
 
@@ -39,46 +41,12 @@ for (const [id, fnName] of Object.entries(ICONS)) {
   }
 }
 
-const template = `---
-// Social link icons for the v2 homepage.
+const template = `// Social and Dailies icons for the v2 homepage.
 // Path data extracted from react-icons/fa (Font Awesome 5 Free icons) by
 // scripts/extract-social-icons.js, so the homepage does not depend on
 // react-icons at runtime. Regenerate with: node scripts/extract-social-icons.js
 
-const icons: Record<string, { viewBox: string; d: string }> = __ICONS__
-
-interface Props {
-  links: { id: string; link: string }[]
-  className?: string
-}
-
-const { links, className = "" } = Astro.props
-const knownLinks = links.filter(({ id }) => Boolean(icons[id]))
----
-
-<div class:list={["home-socials", className]}>
-  {
-    knownLinks.map(({ id, link }) => (
-      <a
-        class="home-social-link"
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={id}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox={icons[id].viewBox}
-          width="1em"
-          height="1em"
-          fill="currentColor"
-        >
-          <path d={icons[id].d} />
-        </svg>
-      </a>
-    ))
-  }
-</div>
+export const icons = __ICONS__
 `
 
 const component = template.replace("__ICONS__", JSON.stringify(icons, null, 2))
