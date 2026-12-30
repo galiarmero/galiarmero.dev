@@ -849,14 +849,14 @@ body.no-scroll {
   --dailies-c4: #fc5200;
 }
 
-/* Daily puzzles palette: purple inspired by Minute Cryptic, stepping from a
-   dark muted violet (low) to a bright luminous purple (high) so it pops on
-   the dark background like the other charts. */
+/* Daily puzzles palette: bright ube purple (#7c4dff) for level 4, fading
+   lower scores toward the page background so the quietest days nearly
+   disappear on the dark theme. */
 .dailies-chart[data-dataset="puzzles"] {
-  --dailies-c1: #453b54;
-  --dailies-c2: #614785;
-  --dailies-c3: #8251c8;
-  --dailies-c4: #b98ef6;
+  --dailies-c1: #23235f;
+  --dailies-c2: #3c2f8c;
+  --dailies-c3: #5a3dc1;
+  --dailies-c4: #7c4dff;
 }
 
 .dailies-chart-header {
