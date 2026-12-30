@@ -309,18 +309,26 @@
 
 /* ------------------------------------------------------------- Mobile bar */
 
-.home-mobile-bar {
+/* Mobile header holds both the top bar and the full-screen overlay so the
+   overlay paints over the bar's background while the logo and burger stay
+   above it — the same stacking as the v1 header + nav overlay. */
+.home-mobile-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
+  z-index: 300;
+  background-color: var(--bgColor);
+}
+
+.home-mobile-bar {
+  position: relative;
   height: var(--home-top-bar-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  background-color: var(--bgColor);
-  z-index: 300;
+  z-index: 5;
 }
 
 .home-mobile-bar .site-logo {
@@ -335,7 +343,7 @@
 }
 
 @media (min-width: 1024px) {
-  .home-mobile-bar {
+  .home-mobile-header {
     display: none;
   }
 }
@@ -435,17 +443,13 @@
   transform: translate3d(0, -100%, 0);
   pointer-events: none;
   transition: 0.3s;
-  z-index: 200;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 2rem 24px;
   overflow-y: auto;
-}
-
-body.no-scroll .home-mobile-bar {
-  background-color: transparent;
 }
 
 @media (min-width: 768px) {
