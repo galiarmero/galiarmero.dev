@@ -850,12 +850,13 @@ body.no-scroll {
 }
 
 /* Daily puzzles palette: purple inspired by Minute Cryptic, stepping from a
-   muted pale lavender (low) to a rich, deep violet (high). */
+   dark muted violet (low) to a bright luminous purple (high) so it pops on
+   the dark background like the other charts. */
 .dailies-chart[data-dataset="puzzles"] {
-  --dailies-c1: #c5bdd1;
-  --dailies-c2: #a690c6;
-  --dailies-c3: #8355c3;
-  --dailies-c4: #622ab2;
+  --dailies-c1: #453b54;
+  --dailies-c2: #614785;
+  --dailies-c3: #8251c8;
+  --dailies-c4: #b98ef6;
 }
 
 .dailies-chart-header {
