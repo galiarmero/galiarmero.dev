@@ -5,6 +5,7 @@ import Sidebar from "../components/home/Sidebar.astro"
 import MobileNav from "../components/home/MobileNav.astro"
 import MobileIntro from "../components/home/MobileIntro.astro"
 import AboutSection from "../components/home/AboutSection.astro"
+import DailiesSection from "../components/home/DailiesSection.astro"
 import LatestPosts from "../components/home/LatestPosts.astro"
 import ContactSection from "../components/home/ContactSection.astro"
 import HomeFooter from "../components/home/HomeFooter.astro"
@@ -54,6 +55,7 @@ const posts = allPosts
             techSkills={profile.techSkills}
             closing={profile.aboutClosing}
           />
+          <DailiesSection />
           <LatestPosts posts={posts} />
           <ContactSection />
         </main>

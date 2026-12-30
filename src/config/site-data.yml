@@ -55,6 +55,8 @@ homeNav:
   sections:
     - id: about
       title: About
+    - id: dailies
+      title: Dailies
     - id: latestBlogPosts
       title: Latest Posts
     - id: contact

@@ -2,7 +2,6 @@
 // mobile menu. Plain DOM APIs — no framework.
 
 const MOBILE_BREAKPOINT = 1024
-const SECTION_IDS = ["about", "latestBlogPosts", "contact"]
 const SPY_THRESHOLDS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
 
 const prefersReducedMotion = window.matchMedia(
@@ -63,6 +62,9 @@ if (prefersReducedMotion) {
 // is shorter than the viewport.
 
 const sections = Array.from(document.querySelectorAll("[data-nav-section]"))
+// Section order comes from the DOM/site-data, so adding a section to the
+// homepage only requires adding it to homeNav.sections.
+const SECTION_IDS = sections.map((section) => section.dataset.navSection)
 const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"))
 let currentSection = ""
 

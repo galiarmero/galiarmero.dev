@@ -1,0 +1,99 @@
+---
+import SectionHeading from "./SectionHeading.astro"
+import { getDailies } from "../../utils/dailies/index.js"
+import { buildCalendar } from "../../utils/dailies/calendar.js"
+import { formatDate } from "../../utils"
+
+const WEEKDAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""]
+
+const dailies = (await getDailies()).map((dataset) => ({
+  ...dataset,
+  calendar: dataset.available
+    ? buildCalendar(dataset.days, dataset.window)
+    : null,
+}))
+
+const cellTitle = (day) => {
+  const label =
+    day.score === 0
+      ? "No contributions"
+      : `${day.score.toLocaleString("en-US")} contribution${day.score === 1 ? "" : "s"}`
+  return `${label} on ${formatDate(day.date)}`
+}
+---
+
+<section id="dailies" class="home-section" data-nav-section="dailies">
+  <SectionHeading>Dailies</SectionHeading>
+
+  <div class="hp-section-body">
+    <div class="dailies-list" data-reveal>
+      {
+        dailies.map((dataset) => (
+          <div class="dailies-chart" data-dataset={dataset.id}>
+            <div class="dailies-chart-header">
+              <h3 class="dailies-chart-title">{dataset.label}</h3>
+              {dataset.available && (
+                <span class="dailies-chart-total">
+                  {dataset.total.toLocaleString("en-US")} {dataset.unit} in the
+                  last year
+                </span>
+              )}
+            </div>
+
+            {dataset.available && dataset.calendar ? (
+              <div class="dailies-calendar">
+                <div
+                  class="dailies-months"
+                  style={`--dailies-weeks: ${dataset.calendar.weeks.length}`}
+                  aria-hidden="true"
+                >
+                  {dataset.calendar.monthLabels.map(({ index, label }) => (
+                    <span
+                      class="dailies-month"
+                      style={`grid-column: ${index + 1}`}
+                    >
+                      {label}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="dailies-body">
+                  <div class="dailies-weekdays" aria-hidden="true">
+                    {WEEKDAY_LABELS.map((label) => (
+                      <span>{label}</span>
+                    ))}
+                  </div>
+
+                  <div
+                    class="dailies-grid"
+                    role="img"
+                    aria-label={`${dataset.label} over the last 12 months: ${dataset.total.toLocaleString("en-US")} ${dataset.unit} in total. Darker squares mean more per day.`}
+                    style={`--dailies-weeks: ${dataset.calendar.weeks.length}`}
+                  >
+                    {dataset.calendar.weeks.map((week, weekIndex) =>
+                      week.map((day, weekday) =>
+                        day ? (
+                          <span
+                            class="dailies-cell"
+                            data-level={day.level}
+                            style={`grid-column: ${weekIndex + 1}; grid-row: ${weekday + 1}`}
+                            title={cellTitle(day)}
+                            aria-hidden="true"
+                          />
+                        ) : null
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p class="dailies-unavailable">
+                This chart is unavailable right now.
+              </p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
