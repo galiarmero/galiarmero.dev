@@ -593,53 +593,35 @@ body.no-scroll {
 }
 
 .hp-section-heading {
-  font-size: 2rem;
+  font-size: 1.25rem;
   margin-bottom: 32px;
   position: relative;
 }
 
-.hp-section-heading::before {
-  content: "";
-  position: absolute;
-  bottom: -20px;
-  height: 2px;
-  width: 60px;
-  background: var(--accentColor);
-  border-radius: 6px;
+@media (min-width: 480px) {
+  .hp-section-heading {
+    font-size: 1.375rem;
+  }
 }
 
-.hp-section-heading::after {
-  content: "";
-  position: absolute;
-  bottom: -30px;
-  height: 2px;
-  width: 60px;
-  background: var(--accentColor);
-  border-radius: 6px;
+@media (min-width: 768px) {
+  .hp-section-heading {
+    font-size: 1.5rem;
+  }
 }
 
-.hp-section-heading:not(.is-centered)::before {
-  left: 0;
-}
-
-.hp-section-heading:not(.is-centered)::after {
-  left: 30px;
+@media (min-width: 1024px) {
+  .hp-section-heading {
+    font-size: 1.75rem;
+  }
 }
 
 .hp-section-heading.is-centered {
   text-align: center;
 }
 
-.hp-section-heading.is-centered::before {
-  left: calc(50% - 45px);
-}
-
-.hp-section-heading.is-centered::after {
-  left: calc(50% - 15px);
-}
-
 .hp-section-heading .accent-dot {
-  font-size: 50px;
+  font-size: 1.5em;
 }
 
 .hp-section-body {
@@ -869,39 +851,9 @@ body.no-scroll {
   transition-delay: 200ms;
 }
 
-/* Section headings: the heading fades/slides up while the two accent lines
-   slide in from the left (right for the centered Contact heading). */
+/* Section headings fade/slide up like the rest of the section content. */
 .hp-section-heading[data-reveal] {
   transition-delay: 400ms;
-}
-
-.hp-section-heading::before,
-.hp-section-heading::after {
-  transition:
-    opacity 300ms var(--transitionTiming),
-    transform 300ms var(--transitionTiming);
-}
-
-.hp-section-heading::before {
-  transition-delay: 500ms;
-}
-
-.hp-section-heading::after {
-  transition-delay: 650ms;
-}
-
-.js .hp-section-heading[data-reveal]:not(.has-appeared)::before {
-  opacity: 0.01;
-  transform: translateX(-80px);
-}
-
-.js .hp-section-heading[data-reveal]:not(.has-appeared)::after {
-  opacity: 0.01;
-  transform: translateX(-180px);
-}
-
-.js .hp-section-heading[data-reveal].is-centered:not(.has-appeared)::after {
-  transform: translateX(80px);
 }
 
 /* ------------------------------------------------------------ Accessibility */
@@ -924,8 +876,6 @@ body.no-scroll {
   }
 
   [data-reveal],
-  .hp-section-heading::before,
-  .hp-section-heading::after,
   .home-burger-inner,
   .home-burger-inner::before,
   .home-burger-inner::after,
