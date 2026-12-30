@@ -810,6 +810,10 @@ body.no-scroll {
 
 /* Dailies */
 
+.dailies-intro {
+  margin-bottom: 1.6rem;
+}
+
 .dailies-list {
   display: flex;
   flex-direction: column;
