@@ -8,13 +8,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "format": "prettier --write \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.js\" \"astro.config.mjs\"",
-    "check-format": "prettier --check \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.js\" \"astro.config.mjs\"",
+    "format": "prettier --write \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.{js,mjs}\" \"astro.config.mjs\"",
+    "check-format": "prettier --check \"src/**/*.{js,jsx,astro,css,mjs}\" \"scripts/**/*.{js,mjs}\" \"astro.config.mjs\"",
     "new-post": "node ./scripts/new-post.js",
-    "generate-sharing-cards": "node ./scripts/generate-sharing-cards.js"
+    "generate-sharing-cards": "node ./scripts/generate-sharing-cards.js",
+    "coros-auth": "node scripts/coros-auth.mjs",
+    "coros-sync": "node scripts/coros-sync.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@netlify/blobs": "^11.1.15",
     "@rollup/plugin-yaml": "^4.1.2",
     "@shikijs/transformers": "^3.23.0",
     "astro": "^7.4.14",

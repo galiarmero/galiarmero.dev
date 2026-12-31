@@ -1,76 +1,91 @@
-// PLACEHOLDER Strava dataset — deterministic random data so the chart can be
-// previewed before the Strava API integration lands. Replace the body of
-// fetchStravaActivities() with the real API fetch later; the metadata,
-// weights and quartile calibration stay the same. See DAILIES_PLAN.md.
+// Hybrid activities dataset:
+// - before ACTIVITY_SWITCH_DATE: Strava bulk-export CSV (Netlify Blobs or local
+//   git-ignored copy) → pseudo training load
+// - from ACTIVITY_SWITCH_DATE onward: COROS official MCP OAuth API → sum of
+//   Training Load per day (cached incrementally in Netlify Blobs)
+import { existsSync, readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { ACTIVITY_SWITCH_DATE, STRAVA_PSEUDO_LOAD } from "./config.mjs"
+import {
+  aggregateStravaPreCutoff,
+  parseStravaActivities,
+} from "./strava-csv.mjs"
+import { getDailiesStore, syncCorosActivities } from "./coros-core.mjs"
 
-// Weighted-distance scoring from the plan: effort points = weight x km.
-const ACTIVITY_TYPES = [
-  { type: "Walk", weight: 0.35, share: 0.35, minKm: 1.5, maxKm: 7 },
-  { type: "Ride", weight: 0.25, share: 0.3, minKm: 10, maxKm: 42 },
-  { type: "Run", weight: 1.0, share: 0.2, minKm: 4, maxKm: 12 },
-  { type: "Hike", weight: 0.6, share: 0.15, minKm: 6, maxKm: 18 },
-]
+const LOCAL_CSV_PATH = resolve(process.cwd(), "data/strava/activities.csv")
 
-const hashString = (value) => {
-  let hash = 2166136261
-  for (let i = 0; i < value.length; i++) {
-    hash ^= value.charCodeAt(i)
-    hash = Math.imul(hash, 16777619)
+function getStoreFromEnv() {
+  const env = import.meta.env
+  const siteID = env.NETLIFY_SITE_ID || env.SITE_ID
+  const token = env.NETLIFY_ACCESS_TOKEN
+  return getDailiesStore({ siteID, token })
+}
+
+async function getStravaCsvText(store) {
+  if (existsSync(LOCAL_CSV_PATH)) {
+    return readFileSync(LOCAL_CSV_PATH, "utf8")
   }
-  return hash >>> 0
-}
-
-const mulberry32 = (seed) => () => {
-  let t = (seed += 0x6d2b79f5)
-  t = Math.imul(t ^ (t >>> 15), t | 1)
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-}
-
-const pickActivityType = (rng) => {
-  let roll = rng()
-  for (const activity of ACTIVITY_TYPES) {
-    if (roll < activity.share) return activity
-    roll -= activity.share
+  const csv = await store.get("strava/activities.csv", { type: "text" })
+  if (!csv) {
+    throw new Error(
+      "Strava CSV not found in Netlify Blobs (dailies/strava/activities.csv)"
+    )
   }
-  return ACTIVITY_TYPES[0]
+  return csv
 }
 
-const eachDate = ({ from, to }, callback) => {
-  const cursor = new Date(`${from}T00:00:00Z`)
-  const end = new Date(`${to}T00:00:00Z`)
-  while (cursor <= end) {
-    callback(cursor.toISOString().slice(0, 10))
-    cursor.setUTCDate(cursor.getUTCDate() + 1)
-  }
-}
+let cachedKey = null
+let cachedPromise = null
 
-export async function fetchStravaActivities(window) {
-  const days = new Map()
-
-  eachDate(window, (date) => {
-    const rng = mulberry32(hashString(`strava-mock:${date}`))
-
-    // ~50% of days have at least one activity.
-    if (rng() > 0.5) return
-
-    const activityCount = rng() < 0.2 ? 2 : 1
-    let score = 0
-    let km = 0
-
-    for (let i = 0; i < activityCount; i++) {
-      const activity = pickActivityType(rng)
-      const distance =
-        activity.minKm + rng() * (activity.maxKm - activity.minKm)
-      score += activity.weight * distance
-      km += distance
+export function fetchActivities(window) {
+  const key = `${window.from}:${window.to}`
+  if (cachedKey === key && cachedPromise) return cachedPromise
+  cachedKey = key
+  cachedPromise = loadActivities(window).catch((err) => {
+    if (cachedKey === key) {
+      cachedKey = null
+      cachedPromise = null
     }
-
-    days.set(date, {
-      score,
-      meta: { activities: activityCount, km: Math.round(km * 10) / 10 },
-    })
+    throw err
   })
+  return cachedPromise
+}
+
+async function loadActivities(window) {
+  const store = getStoreFromEnv()
+
+  const csvText = await getStravaCsvText(store)
+  const activities = parseStravaActivities(csvText)
+  const days = aggregateStravaPreCutoff(
+    activities,
+    ACTIVITY_SWITCH_DATE,
+    STRAVA_PSEUDO_LOAD
+  )
+
+  // COROS era: sync recent activities + Training Load, then merge daily sums.
+  let corosDaily = null
+  try {
+    const result = await syncCorosActivities({
+      store,
+      now: new Date(),
+      log: (message) => console.log(`[dailies] ${message}`),
+    })
+    corosDaily = result.daily
+  } catch (err) {
+    console.warn(`[dailies] COROS sync failed: ${err.message}`)
+    try {
+      const state = await store.get("coros/state.json", { type: "json" })
+      corosDaily = state?.daily ?? null
+    } catch {
+      corosDaily = null
+    }
+  }
+
+  for (const [date, entry] of Object.entries(corosDaily ?? {})) {
+    if (date < ACTIVITY_SWITCH_DATE) continue
+    if (date < window.from || date > window.to) continue
+    days.set(date, entry)
+  }
 
   return days
 }
@@ -81,7 +96,7 @@ export default {
   unit: "activities",
   href: "https://www.strava.com/athletes/34457655",
   calibrate: "quartile",
-  fetch: fetchStravaActivities,
+  fetch: fetchActivities,
   summarize(days) {
     return {
       total: days.reduce((sum, day) => sum + (day.meta?.activities ?? 0), 0),
@@ -89,8 +104,10 @@ export default {
     }
   },
   describeDay(day) {
-    if (day.score === 0) return "No activities"
-    const { activities = 0, km = 0 } = day.meta ?? {}
-    return `${activities} activit${activities === 1 ? "y" : "ies"} · ${km} km`
+    const meta = day.meta ?? {}
+    if (!meta.activities) return "No activities"
+    const km = Number(meta.km ?? 0).toFixed(1)
+    const load = Math.round(day.score)
+    return `${meta.activities} activit${meta.activities === 1 ? "y" : "ies"} · ${km} km · load ${load}`
   },
 }
