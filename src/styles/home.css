@@ -852,9 +852,9 @@ body.no-scroll {
 /* Daily puzzles palette: bright ube purple (#7c4dff) for level 4, stepping
    down through muted shades blended toward the empty-cell slate. */
 .dailies-chart[data-dataset="puzzles"] {
-  --dailies-c1: #373c81;
-  --dailies-c2: #433caa;
-  --dailies-c3: #5e43d6;
+  --dailies-c1: #3a3f88;
+  --dailies-c2: #5047c2;
+  --dailies-c3: #674ddb;
   --dailies-c4: #7c4dff;
 }
 
